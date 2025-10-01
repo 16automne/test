@@ -1,0 +1,461 @@
+@charset "utf-8";
+
+/* =========================================================================
+ * 1. 기본 설정 및 폰트
+ * ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Nanum+Gothic&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    font-family: "Noto Sans", "Nanum Gothic", "맑은 고딕", arial, sans-serif;
+    font-size: 12px;
+    color: #333;
+    line-height: 160%;
+}
+a{
+    color: #333;
+    text-decoration: none;
+}
+
+/* =========================================================================
+ * 2. 레이아웃 (헤더/내비게이션)
+ * ========================================================================= */
+header{
+    width: 100%;
+    position: fixed; top: 0px;
+    z-index: 1000;
+    transition: 0.5s; /* 스크롤 시 배경색 변경 애니메이션을 위해 추가 */
+}
+.black_bg{
+    background-color: #211613;
+}
+
+/* 헤더 상단 (SNS 영역) */
+#header > .h_top{
+    width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    padding-top: 16px; /* B2의 padding-top 적용 */
+}
+#header > .h_top > ul{
+    display: flex;
+    position: absolute; right: 0px;
+}
+#header > .h_top > ul > li{
+    margin: 0px 8px;
+}
+#header > .h_top > ul > li > a i{
+    font-size: 20px;
+    color: #FAF9F9;
+}
+#header > .h_top i.fa-brands{
+    transform: translateY(10px);
+}
+
+/* 헤더 하단 (로고, GNB, 검색) */
+#header > #h_bottom{
+    width: 1400px;
+    margin: 40px auto 10px auto;
+    display: flex;
+    position: relative;
+    background: transparent; /* 투명 배경 유지 */
+}
+#header #gnb:hover::after{
+    display: block;
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: #211613;
+    position: fixed; top:120px; left: 0px;
+}
+
+/* 로고 */
+#h_bottom h1{
+    width: 220px;
+    padding-top: 4px;
+}
+#h_bottom h1 img{width: 100%;}
+
+/* GNB 메인 메뉴 */
+#gnb{
+    width: 800px; height: 54px;
+    line-height: 54px;
+    overflow: hidden; /* 서브메뉴 숨기기 */
+    transition: 0.5s;
+}
+#gnb:hover{height: 400px;} /* 마우스 오버 시 서브메뉴 보이게 */
+
+#gnb > ul{display: flex;}
+#gnb > ul > li{
+    text-align: left;
+    padding-left: 48px;
+}
+#gnb > ul > li > a{
+    color: #FAF9F9;
+    font-size: 14px;
+    font-weight: bold;
+}
+#gnb > ul > li > a:hover{
+    text-decoration: underline;
+}
+
+/* GNB 서브 메뉴 */
+.sub{padding: 20px 0px;}
+.sub li{
+    text-align: left;
+}
+.sub a{
+    color: #FAF9F9;
+    font-size: 14px;
+}
+.sub a:hover{
+    text-decoration: underline;
+}
+
+/* 검색박스 */
+#search_box{padding: 12px 0px 0px 8px;} /* B2의 12px padding 적용 */
+#search_box input{
+    width: 200px; height: 30px;
+    border-radius: 26px;
+    border: none;
+    background-color: #E41937;
+    color: #FAF9F9;
+    text-indent: 10px;
+}
+#search_box input::placeholder{
+    color: #FAF9F9;
+    padding-left: 8px;
+}
+
+/* 검색아이콘 */
+#search_box i.fa-search{
+    color: #FAF9F9;
+    font-size: 14px;
+    transform: translate(-32px, 1px);
+}
+
+/* 로그인, 언어선택 */
+.gnb_etc{
+    position: absolute; right: 0px;
+}
+.gnb_etc ul{display: flex;}
+.gnb_etc ul > li{line-height: 54px;}
+.gnb_etc ul > li > a i{
+    font-size: 20px;
+    color: #FAF9F9; /* B1의 색상으로 통일 */
+    transform: translateY(4px);
+}
+
+#lang{
+    width: 92px; height: 30px;
+    border: none;
+    background-color: rgba(0,0,0,0); /* B2의 투명 배경 적용 */
+    color: #FAF9F9;
+    margin-left: 30px;
+}
+#lang option{
+    background-color: #211613;
+    padding: 10px;
+    color: #FAF9F9;
+}
+
+/* =========================================================================
+ * 3. 메인 콘텐츠 영역 (Main, Cont1~4)
+ * ========================================================================= */
+main{}
+.main_visual{
+    position:relative;
+    width:100%;overflow:hidden;
+}
+.main_visual .swiper{position:relative; width:100%;height:100vh;}
+.main_visual > h2{display:none;}
+.main_visual img{
+    display:block;width:100%;height:100%;object-fit: cover;
+}
+
+
+#cont1, #cont2, #cont3, #cont4, #cont5{
+    width:1200px;
+    margin:20px auto;
+    padding: 40px 0px;
+}
+
+/* 파스쿠치 스토리 (Cont1) */
+#cont1{padding:40px 0px;}
+.c_title{
+    font-size:30px;
+    line-height:40px;
+}
+.sub_title{
+    font-size:16px;
+    font-family: '바탕체', sans-serif;
+}
+.c_title, .sub_title, .tab_menu{
+    text-align:center;
+}
+
+.tab_menu{padding-top:60px;}
+
+/* 탭메뉴 서식 */
+.tab_menu .menu_btn{
+    display:inline-block;
+    width:100px;
+    margin:0px 10px;
+    padding:6px 0px;
+    font-size:16px;
+    border-radius:20px;
+    cursor:pointer;
+    background-color:#211613;
+    color:#FAF9F9;
+}
+.tab_menu input[type=radio]{display:none;}
+.tab_menu input[type=radio]:checked + .menu_btn{
+    background-color:#e41937;
+}
+/* 시즌메뉴박스, 인기메뉴 박스 숨기기 */
+.season_m, .hit_m{display:none;}
+#tab_01:checked ~ .season_m{display:block;}
+#tab_02:checked ~ .hit_m{display:block;}
+
+/* 스와이퍼 공통 스타일 */
+.swiper-pagination-bullet{transition: 0.5s;}
+.swiper-pagination-bullet-active{
+    background-color: #e41937;
+    width: 50px; border-radius: 10px;
+}
+
+.season_m{}
+.mySwiper2, .mySwiper3{position:relative;
+padding-top:40px;}
+.mySwiper2 .swiper-slide{
+    text-align:center;
+}
+.mySwiper2 figure, .mySwiper3 figure{
+    width:220px;height:250px;
+    display:inline-block;
+}
+.mySwiper2 figure img, .mySwiper3 figure img{width:100%;}
+
+/* 더보기 */
+.more_btn a{
+    display: block;
+    width: 130px; height: 32px; margin: 30px auto;
+    text-align: center;
+    border: 1px solid #211613;
+    box-sizing: border-box;
+    color: #211613;
+    font-size:14px;
+    line-height: 32px;
+    background-color: #FAF9F9;
+    transition: 0.3s
+}
+.more_btn a:hover{
+    border: none;
+    background-color: #e41937;
+    border: 1px solid #e41937;
+    color: #FAF9F9;
+}
+
+
+/* 이벤트 영역 (Cont2) */
+.event{padding-top:40px;}
+.mySwiper4{padding: 20px;}
+.event .swiper-slide{
+    display: flex;
+    justify-content: center;
+}
+.event .swiper-slide img{
+    width: 330px; height: 200px;
+    object-fit: cover;
+}
+
+/* 뉴스 영역 (Cont3) */
+.news_wrap{
+    width: 1200px;
+    display: flex; flex-wrap: wrap;
+}
+.news{
+    width: 550px; height: 200px;
+    background-color: #ccc;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    position: relative;
+    margin: 40px auto 0;
+    cursor: pointer;
+    overflow: hidden;
+}
+.news .img_wrap{
+    width: 170px; height: 170px;
+    overflow: hidden;
+    margin-right: 10px;
+    display: flex; justify-content: center;
+    align-items: center;
+}
+.img_wrap img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: 0.5s;
+}
+.news dl{color: #211613; width: 340px;}
+.news dl dt{
+    font-size: 17px; font-weight: bold;
+    padding-bottom: 15px;
+}
+.news dl dd:last-child{
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+}
+
+.news:hover .img_wrap img{transform: scale(1.1);}
+.news:hover dl{text-decoration: underline;}
+
+/* 추가 컨텐츠 영역 (Cont4) */
+/* 💡 CSS 오타 수정 완료: #con4 -> #cont4 */
+#cont4{height: 560px;}
+.content_wrap{padding-top: 40px;}
+.content_wrap > ul{
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+}
+.content_wrap > ul > li{
+    width: 290px; height: 290px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+}
+.content_wrap .circle{
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background-color: #6a1820;
+    text-align: center;
+    transform: translate(6px, 5px);
+}
+.caption{
+    width: 1200px; height: 150px;
+    border: 1px solid #6a1820;
+    position: absolute;
+    top: 325px; left: 0px;
+    background-color: #fff;
+    z-index: 1;
+    border-radius: 100px;
+    display: none;
+}
+.content_wrap .circle a{
+    display: inline-block;
+    padding-top: 80px;
+}
+.content_wrap .circle a img{
+    width: 50px;
+    padding-bottom: 20px;
+    transition: 0.5s;
+}
+.content_wrap .circle a span{
+    display: block;
+    color: #fff;
+    font-size: 18px;
+}
+.content_wrap > ul > li:hover{
+    border:2px solid #6a1820;
+}
+.content_wrap > ul > li:hover img{
+    transform: translateY(-15px) scale(1.3);
+}
+
+.content_wrap > ul > li:hover .caption{display: block;}
+.content_wrap > ul > li:hover::before{
+    content: "";
+    display: block;
+    width: 52px; height: 32px;
+    background-image:url('../img/tri.png');
+    position: absolute;
+    bottom: -44px;
+    z-index: 10000;
+}
+.content_wrap > ul > li:first-child:hover::before{left: 170px;}
+.content_wrap > ul > li:nth-child(2):hover::before{left: 580px;}
+.content_wrap > ul > li:nth-child(3):hover::before{right: 170px;}
+
+/* =========================================================================
+ * 4. 푸터 영역 (Footer)
+ * ========================================================================= */
+footer{
+    background-color:#211613;
+    padding:50px 0px;
+    color:#FAF9F9;
+    font-size:16px;
+}
+.f_top, .f_bottom{
+    width:1400px;
+    margin:0 auto;
+}
+
+/* 푸터 상단 */
+.f_top{
+    display:flex;
+    justify-content: space-around;
+}
+.f_top_l{
+    width:400px;
+    display:flex;
+    justify-content:space-around;
+}
+.f_top_l > li{}
+.f_top_l > li > a{
+    color:#FAF9F9;
+}
+footer a:hover{
+    text-decoration:underline;
+}
+
+/* 회사정보 */
+.f_top_r{
+    line-height:34px;
+}
+.f_top_r dt{
+    font-weight:bold;
+    font-size:18px;
+}
+.f_top_r dd{}
+.f_top_r address{font-style:normal;}
+
+/* 전화번호 */
+.f_top_r dd:last-of-type{
+    font-size:20px;
+}
+
+#url{
+    width: 200px; height: 40px;
+    border: 1px solid #fff;
+    background-color: #211613;
+    color: #fff;
+}
+
+/* 푸터 하단 */
+.f_bottom{
+    position: relative;
+    padding-top: 40px;
+}
+.f_bottom h2{
+    position: absolute;
+    right: 0px; top: 30px;
+}
+.f_bottom h2 img{width: 200px;}
+.f_bottom > ul{
+    width: 800px;
+    display: flex;
+    justify-content: space-around;
+}
+.f_bottom > ul > li{}
+.f_bottom > ul > li:nth-child(2) a{
+    font-weight: bold;
+}
+.f_bottom > ul a{
+    color: #FAF9F9;
+    font-size: 16px;
+
+}
+
+.f_bottom > p{}
